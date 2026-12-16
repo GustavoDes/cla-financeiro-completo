@@ -1,6 +1,6 @@
 @tailwind base; @tailwind components; @tailwind utilities;
-:root { --destaque: #14532d; }
-body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; @apply bg-[#f6f8f6] text-[#17231c]; }
+:root { --destaque: #93212b; }
+body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; @apply bg-[#faf7f6] text-[#241a1a]; }
 h2 { @apply mb-3 text-lg font-bold; }
 input, select { @apply w-full rounded-xl border border-slate-300 bg-white p-3 transition focus:border-destaque; }
 button { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-destaque px-4 py-3 font-bold text-white transition duration-200 hover:brightness-125 active:scale-95 disabled:opacity-50; }

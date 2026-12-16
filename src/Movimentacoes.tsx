@@ -4,6 +4,7 @@ import { Pencil, Plus, Trash2, Undo2 } from 'lucide-react'
 
 const TIPOS: Record<string, string> = { receita: 'Receita', despesa: 'Despesa', transferencia: 'Transferência',
   patrocinio_recebido: 'Patrocínio recebido', patrocinio_concedido: 'Patrocínio concedido' }
+const ROTULO: Record<string, string> = { ...TIPOS, aplicacao: 'Aplicação', resgate: 'Retirada do investimento' }
 const sai = (t: string) => ['despesa', 'transferencia', 'patrocinio_concedido'].includes(t)
 const entra = (t: string) => ['receita', 'transferencia', 'patrocinio_recebido'].includes(t)
 const tipoTela = (m: any) => m.tipo !== 'patrocinio' ? m.tipo : m.destino_id ? 'patrocinio_recebido' : 'patrocinio_concedido'
@@ -137,7 +138,7 @@ export default function Movimentacoes() {
       {!lista.length && <p>Nenhuma movimentação encontrada.</p>}
       <ul className="divide-y">{lista.map(m => <li key={m.id} className="py-3">
         <div className={'flex justify-between gap-3 ' + (m.estornado_em ? 'line-through opacity-60' : '')}>
-          <span>{m.descricao}<small className="block">{m.data.split('-').reverse().join('/')}, {TIPOS[tipoTela(m)] ?? m.tipo}</small></span>
+          <span>{m.descricao}<small className="block">{m.data.split('-').reverse().join('/')}, {ROTULO[tipoTela(m)] ?? m.tipo}</small></span>
           <strong>{Number(m.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
         </div>
         {m.estornado_em ? <small>Estornada: {m.motivo_estorno}</small> : <div className="flex gap-4">

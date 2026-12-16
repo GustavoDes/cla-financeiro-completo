@@ -2,7 +2,8 @@ import { FormEvent, useEffect, useState } from 'react'
 import { supabase, recuperando } from './supabase'
 import Movimentacoes from './Movimentacoes'
 import Eventos from './Eventos'
-import { ArrowLeftRight, CalendarDays, Trash2 } from 'lucide-react'
+import Aplicacao from './Aplicacao'
+import { ArrowLeftRight, CalendarDays, PiggyBank, Trash2 } from 'lucide-react'
 
 export default function Admin() {
   const [email, setEmail] = useState('')
@@ -53,11 +54,11 @@ export default function Admin() {
         {estado === 'fora' && <a className="block cursor-pointer underline" onClick={recuperar}>Esqueci minha senha</a>}
       </form>}
       {estado === 'admin' && <>
-        <nav className="grid grid-cols-2 gap-2">
-          {([['movs', 'Movimentações', ArrowLeftRight], ['eventos', 'Eventos', CalendarDays]] as const).map(([id, nome, Icone]) =>
+        <nav className="grid grid-cols-3 gap-2">
+          {([['movs', 'Movimentações', ArrowLeftRight], ['eventos', 'Eventos', CalendarDays], ['aplicado', 'Aplicado', PiggyBank]] as const).map(([id, nome, Icone]) =>
             <button key={id} onClick={() => setAba(id)} aria-pressed={aba === id} className="aria-[pressed=false]:opacity-50"><Icone size={18} />{nome}</button>)}
         </nav>
-        <div key={aba} className="entra">{aba === 'movs' ? <Movimentacoes /> : <Eventos admin />}</div>
+        <div key={aba} className="entra">{aba === 'movs' ? <Movimentacoes /> : aba === 'eventos' ? <Eventos admin /> : <Aplicacao />}</div>
         <button className="acao !text-red-800" onClick={async () => {
           if (window.prompt('Isso apaga TODAS as movimentações, eventos, contas e categorias, sem volta. Digite APAGAR para confirmar:') !== 'APAGAR') return
           const { error } = await supabase.rpc('zerar_tudo')

@@ -56,7 +56,7 @@ export default function Eventos({ admin = false }: { admin?: boolean }) {
     <ul className="divide-y">{lista.map(ev => <li key={ev.id} className="py-3">
       <div className="flex justify-between gap-3">
         <span>{ev.nome}<small className="block">{dia(ev.data)}, {STATUS[ev.status]}</small></span>
-        <strong className={ev.resultado < 0 ? 'text-red-800' : ''}>{brl(ev.resultado)}</strong>
+        <strong className={ev.resultado < 0 ? 'text-amber-700' : ''}>{brl(ev.resultado)}</strong>
       </div>
       <div className="flex gap-4">
         <button className="acao" onClick={() => abrir(ev.id)}><ChevronDown size={16} className={'transition ' + (aberto === ev.id ? 'rotate-180' : '')} />{aberto === ev.id ? 'Fechar' : 'Ver detalhes'}</button>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bar, BarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { supabase } from './supabase'
 import Eventos from './Eventos'
-import { Lock, TrendingDown, TrendingUp, Wallet } from 'lucide-react'
+import { Lock, PiggyBank, TrendingDown, TrendingUp, Wallet } from 'lucide-react'
 
 const brl = (v: unknown) => Number(v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const dia = (d: string) => d.split('-').reverse().join('/')
@@ -64,9 +64,13 @@ export default function Dashboard() {
         <a href="/admin" className="text-sm text-slate-600 underline" ><Lock size={14} className="inline" /> Administração</a>
       </header>
       <section className="rounded-3xl bg-destaque p-6 text-white">
-        <p className="flex items-center gap-2"><Wallet size={20} />Saldo disponível</p>
-        <p className="my-2 text-4xl font-bold tabular-nums md:text-6xl">{brl(r.saldo_disponivel)}</p>
+        <p className="flex items-center gap-2"><Wallet size={20} />Patrimônio total</p>
+        <p className="my-2 text-4xl font-bold tabular-nums md:text-6xl">{brl(r.patrimonio_total)}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-1">
+          <span>Em conta: {brl(r.saldo_disponivel)}</span>
+          <span className="flex items-center gap-2"><PiggyBank size={18} />Aplicado: {brl(r.valor_investimentos)}</span>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
           <span className="flex items-center gap-2"><TrendingUp size={18} />Receitas do mês: {brl(atual.Receitas)}</span>
           <span className="flex items-center gap-2"><TrendingDown size={18} />Despesas do mês: {brl(atual.Despesas)}</span>
         </div>
@@ -76,7 +80,7 @@ export default function Dashboard() {
         <h2>Receitas e despesas</h2>
         <ResponsiveContainer width="100%" height={240}>
           <BarChart data={d.mensal}><XAxis dataKey="mes" /><YAxis width={55} /><Tooltip formatter={brl} /><Legend />
-            <Bar dataKey="Receitas" fill="var(--destaque)" /><Bar dataKey="Despesas" fill="#b0654f" /></BarChart>
+            <Bar dataKey="Receitas" fill="var(--destaque)" /><Bar dataKey="Despesas" fill="#6b7280" /></BarChart>
         </ResponsiveContainer>
       </section>
       <div className="grid gap-8 md:grid-cols-2">
