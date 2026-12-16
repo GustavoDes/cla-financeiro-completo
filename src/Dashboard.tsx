@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bar, BarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { supabase } from './supabase'
 import Eventos from './Eventos'
-import { Lock, PiggyBank, TrendingDown, TrendingUp, Wallet } from 'lucide-react'
+import { Lock, PiggyBank, Search, TrendingDown, TrendingUp, Wallet } from 'lucide-react'
 
 const brl = (v: unknown) => Number(v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const dia = (d: string) => d.split('-').reverse().join('/')
@@ -61,7 +61,7 @@ export default function Dashboard() {
     <main className="mx-auto max-w-4xl space-y-8 p-4 md:p-8">
       <header className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-destaque">{d.config.nome_cla}</h1>
-        <a href="/admin" className="text-sm text-slate-600 underline" ><Lock size={14} className="inline" /> Administração</a>
+        <nav className="flex gap-4"><a href="/consulta" className="text-sm text-slate-600 underline"><Search size={14} className="inline" /> Consulta</a><a href="/admin" className="text-sm text-slate-600 underline" ><Lock size={14} className="inline" /> Administração</a></nav>
       </header>
       <section className="rounded-3xl bg-destaque p-6 text-white">
         <p className="flex items-center gap-2"><Wallet size={20} />Patrimônio total</p>
