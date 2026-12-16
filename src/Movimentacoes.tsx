@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react'
 import { supabase } from './supabase'
-import { Pencil, Plus, Trash2, Undo2 } from 'lucide-react'
+import { EyeOff, Pencil, Plus, Trash2, Undo2 } from 'lucide-react'
 
 const TIPOS: Record<string, string> = { receita: 'Receita', despesa: 'Despesa', transferencia: 'Transferência',
   patrocinio_recebido: 'Patrocínio recebido', patrocinio_concedido: 'Patrocínio concedido' }
@@ -9,7 +9,7 @@ const sai = (t: string) => ['despesa', 'transferencia', 'patrocinio_concedido'].
 const entra = (t: string) => ['receita', 'transferencia', 'patrocinio_recebido'].includes(t)
 const tipoTela = (m: any) => m.tipo !== 'patrocinio' ? m.tipo : m.destino_id ? 'patrocinio_recebido' : 'patrocinio_concedido'
 const novo = (): Record<string, string> => ({ id: crypto.randomUUID(), tipo: 'despesa', descricao: '', valor: '',
-  data: new Date().toLocaleDateString('sv-SE'), origem_id: '', destino_id: '', categoria_id: '', evento_id: '', observacoes: '' })
+  data: new Date().toLocaleDateString('sv-SE'), origem_id: '', destino_id: '', categoria_id: '', evento_id: '', observacoes: '', ajuste: 'false' })
 const campo = 'w-full rounded-md border border-slate-300 bg-white p-3'
 
 function Escolha({ rotulo, valor, mudar, itens, obrigatorio }: { rotulo: string; valor: string;
@@ -53,7 +53,7 @@ export default function Movimentacoes() {
     const linha = { id: f.id, tipo: f.tipo.startsWith('patrocinio') ? 'patrocinio' : f.tipo,
       descricao: f.descricao.trim(), valor: Number(f.valor), data: f.data,
       origem_id: sai(f.tipo) ? f.origem_id : null, destino_id: entra(f.tipo) ? f.destino_id : null,
-      categoria_id: f.categoria_id || null, evento_id: f.evento_id || null, observacoes: f.observacoes || null }
+      categoria_id: f.categoria_id || null, evento_id: f.evento_id || null, observacoes: f.observacoes || null, ajuste: f.ajuste === 'true' }
     const t = supabase.from('movimentacoes')
     const { error } = editando ? await t.update(linha).eq('id', f.id).select().single() : await t.insert(linha)
     setSalvando(false)
@@ -105,6 +105,7 @@ export default function Movimentacoes() {
       <Escolha rotulo="Sem categoria" valor={f.categoria_id} mudar={set('categoria_id')} itens={ativos(categorias, f.categoria_id)} />
       <Escolha rotulo="Sem evento" valor={f.evento_id} mudar={set('evento_id')} itens={eventos} />
       <input placeholder="Observações (só você vê)" value={f.observacoes} onChange={e => set('observacoes')(e.target.value)} />
+      <label className="flex items-center gap-2 sm:col-span-2"><input type="checkbox" className="!w-auto !p-0" checked={f.ajuste === 'true'} onChange={e => set('ajuste')(String(e.target.checked))} /><EyeOff size={16} />Ajuste de saldo (aparece só na administração)</label>
       <button disabled={salvando}>{editando ? 'Salvar alterações' : 'Salvar movimentação'}</button>
       {editando && <button type="button" onClick={() => { setF(novo()); setEditando(false) }}>Cancelar edição</button>}
     </form>
@@ -138,7 +139,7 @@ export default function Movimentacoes() {
       {!lista.length && <p>Nenhuma movimentação encontrada.</p>}
       <ul className="divide-y">{lista.map(m => <li key={m.id} className="py-3">
         <div className={'flex justify-between gap-3 ' + (m.estornado_em ? 'line-through opacity-60' : '')}>
-          <span>{m.descricao}<small className="block">{m.data.split('-').reverse().join('/')}, {ROTULO[tipoTela(m)] ?? m.tipo}</small></span>
+          <span>{m.descricao}<small className="block">{m.data.split('-').reverse().join('/')}, {ROTULO[tipoTela(m)] ?? m.tipo}{m.ajuste ? ' · ajuste (oculto no painel)' : ''}</small></span>
           <strong>{Number(m.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
         </div>
         {m.estornado_em ? <small>Estornada: {m.motivo_estorno}</small> : <div className="flex gap-4">
